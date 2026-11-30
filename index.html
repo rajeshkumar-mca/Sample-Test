@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <main class="app-shell">
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">✓</span>
+                <div>
+                    <h1>TaskFlow</h1>
+                    <p class="subtitle">Stay organized, one task at a time</p>
+                </div>
+            </div>
+            <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+                <span id="theme-icon" aria-hidden="true">🌙</span>
+            </button>
+        </header>
+
+        <section class="stats-bar" aria-label="Task progress">
+            <div class="stats-text">
+                <span id="task-counter">0 tasks</span>
+                <span id="completion-rate">0% complete</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-container">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </section>
+
+        <form id="todo-form" class="todo-form" autocomplete="off">
+            <div class="input-row">
+                <label class="sr-only" for="todo-input">New task</label>
+                <input
+                    id="todo-input"
+                    type="text"
+                    placeholder="What needs to be done?"
+                    maxlength="200"
+                    required
+                >
+                <button type="submit" class="primary-btn">Add Task</button>
+            </div>
+            <div class="meta-row">
+                <div class="field-group">
+                    <label for="todo-priority">Priority</label>
+                    <select id="todo-priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="todo-due">Due date</label>
+                    <input id="todo-due" type="date">
+                </div>
+                <div class="field-group field-grow">
+                    <label for="todo-tag">Tag</label>
+                    <input id="todo-tag" type="text" placeholder="e.g. Work, Personal" maxlength="24">
+                </div>
+            </div>
+        </form>
+
+        <section class="controls-bar" aria-label="Filter and search tasks">
+            <div class="filter-tabs" role="tablist" aria-label="Task status filter">
+                <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+                <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+                <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+            </div>
+            <div class="search-sort">
+                <label class="sr-only" for="search-input">Search tasks</label>
+                <input id="search-input" type="search" placeholder="Search tasks...">
+                <label class="sr-only" for="sort-select">Sort tasks</label>
+                <select id="sort-select">
+                    <option value="newest">Newest</option>
+                    <option value="priority">Priority</option>
+                    <option value="due">Due date</option>
+                </select>
+            </div>
+        </section>
+
+        <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+            <p class="empty-title">No tasks found</p>
+            <p class="empty-hint">Add a task above or adjust your filters to get started.</p>
+        </div>
+
+        <footer class="app-footer">
+            <span id="active-count">0 items left</span>
+            <button id="clear-completed" type="button" class="text-btn">Clear completed</button>
+        </footer>
+    </main>
+</body>
+</html>
